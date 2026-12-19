@@ -1,0 +1,22 @@
+# Test Case Document
+
+| ID | Requirement / Area | Execution Steps | Expected Result | Actual Result | Pass/Fail | AI-Generated |
+|---|---|---|---|---|---|---|
+| TC-01 | Output Comparison Modes | Run unit tests for `exact`, `ignore_trailing_whitespace`, `token_by_token`, `float_tolerance` (incl. `NaN`, `Inf`, `\r\n`). | All modes match/reject per specification. | Pending pytest run | Pending | Yes |
+| TC-02 | Verdict Mapping & Precedence | Map `OK`, `TLE`, `MLE`, `OLE`, `RE`, `CE`, `IE` and aggregate multiple verdicts. | Correct verdict strings and priority ordering. | Pending pytest run | Pending | Yes |
+| TC-03 | Scoring, Weights & Disagreement | Compute partial vs all-or-nothing, `80/20` vs `100/0`, unavailable AI fallback, best/last + wrong penalty, disagreement flags. | Exact arithmetic and disagreement detection. | Pending pytest run | Pending | Yes |
+| TC-04 | Server-Clock Timer | Compute `effective_end_time`, `remaining_seconds`, and expiration boundary. | Clamped to test end time; expired at deadline. | Pending pytest run | Pending | Yes |
+| TC-05 | Auth Separation & Lockout | Attempt student login on `/api/auth/admin-login`; fail login 5 times. | Admin endpoint returns 403 for student; 5th failure locks account (423). | Pending pytest run | Pending | Yes |
+| TC-06 | RBAC Wrong-Role Access | Call admin/judge endpoints as student/teacher; inspect another student's submission. | HTTP 403 returned across all unauthorized role calls. | Pending pytest run | Pending | Yes |
+| TC-07 | Admin CSV Bulk Import & Settings | Upload CSV with students; toggle AI & languages via `/api/admin/settings`; inspect `/api/admin/audit-logs`. | Students created, welcome emails queued, settings persisted, audit logged. | Pending pytest run | Pending | Yes |
+| TC-08 | Problem Publish Gates | Attempt publish with <2 public or <8 hidden or unverified reference; bulk upload JSON; verify reference; publish. | Blocked (400) until >=2 public, >=8 hidden, and reference verified. | Pending pytest run | Pending | Yes |
+| TC-09 | Concurrent Submit Guard (409) | Submit solution while previous submission for same problem is `queued`. | Second submission rejected with HTTP 409 Conflict. | Pending pytest run | Pending | Yes |
+| TC-10 | Hidden Test Case Leak Prevention | Seed problem with secret strings; inspect Solve View, Run, Submit, Mine, Results, and AI prompt builder. | Zero occurrences of hidden stdin, expected output, hidden actual output, or PII. | Pending pytest run | Pending | No (Human-specified security invariant) |
+| TC-11 | AI Judge Resilience (Mocked LLM) | Test valid JSON, malformed JSON, invalid schema values, timeout, HTTP 500, HTTP 429, prompt injection, hardcoded flag. | Retries then marks `unavailable` + falls back to execution score; flags injection & hardcoding. | Pending pytest run | Pending | Yes |
+| TC-12 | AI Test Case Assistant | Propose edge cases via mocked LLM and compute expected outputs via reference runner. | Proposals contain `stdin` from AI and authoritative `expected_output` from runner. | Pending pytest run | Pending | Yes |
+| TC-13 | Email Delivery & Failure Logging | Queue all 6 email types using fake `EmailTransport` (success & exception modes). | Success logs `sent`; transport failure logs `failed` with error without raising. | Pending pytest run | Pending | Yes |
+| TC-14 | Multi-Language Engine Matrix | Execute Python, C++, C, Java, JS for AC, WA, CE, RE, TLE in live sandbox containers. | Each language returns accurate verdict and timing. | Pending live Docker | Pending | Yes |
+| TC-15 | Malicious Sandbox Containment | Run infinite loop, fork bomb, memory bomb, stdout flood, network socket, env read, disk fill, file discovery in sandbox. | All contained inside disposable container (`TLE`/`MLE`/`OLE`/`RE`); zero host impact. | Pending live Docker | Pending | No (Human threat model) |
+| TC-16 | E2E Role Journey (Playwright) | Run `e2e.spec.ts`: Admin login -> Judge -> Student join/run/submit -> Judge release -> Student view. | Full end-to-end flow passes in headless Chromium. | Pending live Docker | Pending | Yes |
+| TC-17 | Load Simulation (Locust/k6) | Run 10/50/100 concurrent users with mixed submissions + judge viewing. | Reports median/p95 time-to-verdict, 0 hidden leaks, 0 lost submissions, Mailpit logs. | Pending live Docker | Pending | Yes |
+| TC-18 | OWASP ZAP Baseline Scan | Run `zap-baseline.py` against `http://localhost:8000` and `http://localhost:3000`. | Zero High-risk alerts; security headers verified. | Pending live Docker | Pending | No |
