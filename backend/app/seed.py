@@ -478,7 +478,7 @@ def seed_demo(db: Session) -> None:
                     AIAssessment(
                         submission_id=sub.id,
                         status="completed",
-                        model_name="llama-3.3-70b-versatile",
+                        model_name="openai/gpt-oss-120b",
                         prompt_version="v2.1-injection-hardened",
                         assessment=ai_assess,
                         score=ai_s,
