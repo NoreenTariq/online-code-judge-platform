@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     RUNNER_URL: str = "http://runner:2000"
     GROQ_API_KEY: str = ""
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     GROQ_TIMEOUT_SECONDS: int = 20
     AI_JUDGE_ENABLED: bool = True
 

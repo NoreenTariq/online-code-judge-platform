@@ -43,7 +43,7 @@ This report documents the responsible AI safeguards, academic integrity design, 
 ## 4. Transparency, Explainability & Auditability
 
 - Every AI evaluation persists:
-  - `model_name` (e.g., `llama-3.3-70b-versatile`)
+  - `model_name` (e.g., `openai/gpt-oss-120b`)
   - `prompt_version` (`v2.1-injection-hardened`)
   - Structured fields (`assessment`, `score`, `reasoning`, `issues`, `time_complexity`, `space_complexity`, `readability`, `confidence`, `flags`)
   - `raw_response` for full forensic auditability
